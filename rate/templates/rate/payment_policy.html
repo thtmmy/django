@@ -1,0 +1,387 @@
+<!doctype html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+<head>
+    <!-- required meta -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- #keywords -->
+    <meta name="keywords" content="boot, Bootstrap, Trade Station Cryptocurrency Trading">
+    <!-- #description -->
+    <meta name="description" content="Trade Station Cryptocurrency Trading">
+    <!-- #title -->
+    <title>Trade Station Cryptocurrency Trading - Home</title>
+    <!-- #favicon -->
+    <link rel="shortcut icon" href="{% static 'assets/images/fav.png' %}" type="image/x-icon">
+    <!-- ==== css dependencies start ==== -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.min.css' %}">
+</head><body>
+    <!-- Scroll To Top Start-->
+    <button class="scrollToTop d-none d-md-flex d-center" aria-label="scroll Bar Button">
+        <i class="ti ti-chevron-up fs-four p6-color"></i>
+    </button>
+    <!-- Scroll To Top End -->
+    <!-- start preloader -->
+    <div id="preloader" class="pre-item d-center">
+        <div class="loaderall"></div>
+    </div>
+    <!-- end preloader -->
+
+    <header class="header-section header-menu w-100 pt-1 pt-lg-0 pb-3 pb-lg-0">
+        <div class="navbar_mainhead header-fixed w-100">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <nav class="navbar navbar-expand-lg position-relative py-md-3 py-lg-6 workready">
+                            <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2">
+                                <img src="{% static 'assets/images/logo.png' %}" style="height:70px;" class="logo" alt="logo">
+                            </a>
+                            <div class="collapse navbar-collapse justify-content-between" id="navbar-content">
+                                <ul class="navbar-nav d-flex align-items-lg-center gap-5 gap-lg-1 gap-xl-4 gap-xxl-7 py-2 py-lg-0 ms-2 ms-xl-10 ms-xxl-20 ps-0 ps-xxl-10 align-self-center">
+                                    <li class="dropdown">
+                                        <a href="{% url 'index' %}" class="fs-ten">HOME</a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="{% url 'about' %}" class="fs-ten">COMPANY</a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="{% url 'trading_assest' %}" class="fs-ten">TRADING</a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="{% url 'faq' %}" class="fs-ten">FAQ</a>
+                                    </li>
+
+
+                                    <li class="dropdown show-dropdown">
+                                        <button type="button" aria-label="Navbar Dropdown Button" class="dropdown-toggle dropdown-nav d-flex align-items-center fs-ten">DOCUMENTS<i class="ti ti-chevron-down"></i></button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item fs-ten" href="{% url 'terms' %}">TERMS AND CONDITION</a></li>
+                                            <li><a class="dropdown-item fs-ten" href="{% url 'privacy_policy' %}">PRIVACY POLICY</a></li>
+                                            <li><a class="dropdown-item fs-ten" href="{% url 'payment_policy' %}">PAYMENT POLICY</a>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown show-dropdown">
+                                        <a href="{% url 'contact' %}" class="fs-ten">CONTACT</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="right-area custom-pos position-relative d-flex gap-0 gap-lg-2 align-items-center">
+                                <div class="single-item cart-area search-area">
+                                    <div class="cmn-head">
+                                        <!-- <button type="button" aria-label="Shopping Button"
+                                            class="common_toggles2 icon-area p-0 me-3 me-lg-0 box-second d-center position-relative">
+                                            <i class="ti ti-search slide-toggle2 fs-four p6-color"></i>
+                                        </button> -->
+                                        <!-- <div class="msg_area common_area2 p2-bg p-5 rounded-2">
+                                            <form class="d-flex align-items-center ">
+                                                <input type="text">
+                                                <button type="submit" class="p-2"><i
+                                                        class="ti ti-search slide-toggle2 fs-four p2-color"></i></button>
+                                            </form>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div class="header-section__modalstyle">
+                                    <!-- Button trigger modal -->
+                                    <a type="button" href="{% url 'login' %}" class="cmn-btn px-3 px-sm-5 px-md-6 py-2 py-sm-3 d-flex align-items-center gap-1" >
+                                        <span class="p7-color fw-semibold d-none d-sm-block">Account</span>Login
+                                    </a>
+                                </div>
+
+                            </div>
+
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" aria-label="Navbar Toggler" data-bs-target="#navbar-content" aria-expanded="true" id="nav-icon3">
+                                <span></span><span></span><span></span><span></span>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TradingView Widget BEGIN -->
+            <div class="tradingview-widget-container" style="background-color:#e5a526;">
+                <div class="tradingview-widget-container__widget" ></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+                    {
+                        "symbols": [{
+                                "proName": "FOREXCOM:SPXUSD",
+                                "title": "S&P 500 Index"
+                            },
+                            {
+                                "proName": "FOREXCOM:NSXUSD",
+                                "title": "US 100 Cash CFD"
+                            },
+                            {
+                                "proName": "FX_IDC:EURUSD",
+                                "title": "EUR to USD"
+                            },
+                            {
+                                "proName": "BITSTAMP:BTCUSD",
+                                "title": "Bitcoin"
+                            },
+                            {
+                                "proName": "BITSTAMP:ETHUSD",
+                                "title": "Ethereum"
+                            },
+                            {
+                                "description": "JPY",
+                                "proName": "FX:USDJPY"
+                            },
+                            {
+                                "description": "GBP to USD",
+                                "proName": "FX:GBPUSD"
+                            },
+                            {
+                                "description": "GOLD",
+                                "proName": "COMEX:GC1!"
+                            },
+                            {
+                                "description": "Telsa",
+                                "proName": "NASDAQ:TSLA"
+                            },
+                            {
+                                "description": "Apple",
+                                "proName": "NASDAQ:AAPL"
+                            },
+                            {
+                                "description": "Coin",
+                                "proName": "NASDAQ:COIN"
+                            }
+                        ],
+                        "showSymbolLogo": false,
+                        "isTransparent": true,
+                        "displayMode": "adaptive",
+                        "colorTheme": "white",
+                        "locale": "en"
+                    }
+                </script>
+            </div>
+            <!-- TradingView Widget END -->
+        </div>
+    </header>
+
+
+
+
+    <!-- TradingView Widget BEGIN -->
+
+
+    <!-- TradingView Widget END -->
+<section class="cmn_heros pb-120 pt-120">
+    <div class="container">
+        <div class="row justify-content-center mt-5 mt-md-8 mt-lg-0">
+            <div class="col-xxl-6">
+                <div class="cmn_heros__title text-center pt-15 pt-lg-6">
+                    <h1 class="display-three mb-5 mb-md-7 wow fadeInUp">Payment Policy</h1>
+                    <p class="roboto wow fadeInUp">Earn passive income easily with just one click!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Common hero Section Ends -->
+
+<!-- Terms conditions Starts -->
+<section class="terms_condition bg9-color pt-120 pb-120">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="terms_condition__content p-5 p-md-10 p-lg-15 bg1-color rounded-20 br2">
+
+                    <ol class="d-flex flex-column gap-1 wow fadeInUp">
+                        <li>The company is financially responsible for the clients account balance in any particular moment.</li>
+                        <li> Company's financial responsibility starts with the first record about the customer's deposit and continues up to a full withdrawal of funds.</li>
+                        <li>The client has the right to demand from the Company any amount of funds which is available in his/her account at the time of the enquiry.</li>
+                        <li>The only official methods of deposits/withdrawals are the methods which appear on the company's official website. The client assumes all the risks related to the usage of these payment methods since the payment methods are not the company's partners and not the company's responsibility. The company is not responsible for any delay or cancelation of a transaction which was caused by the payment method. In case the client has any claims related to any of the payment methods, it is his/her responsibility to contact the support service of the particular payment method and to notify the company about those claims.</li>
+                        <li>The company does not assume any responsibility for the activity of any third party service providers which the customer may use in order to make a deposit/withdrawal. The company's financial responsibility for the client's funds starts when the funds have been loaded to the company's bank account or any other account related to the payment methods which appear on the company's website. In case any fraud is detected during or after a financial transaction, the company reserves the right to cancel such transaction and freeze the client's account.</li>
+                        <li>In case of any technical mistakes related to financial transactions, the company reserves the right to cancel such transactions and their results.</li>
+                        <li>The client may have only one registered account on the company's website. In case the company detects any duplication of the customer's accounts, the company reserves the right to freeze the customer's accounts and funds without the right of withdrawal.</li>
+                        <li>Client's registration</li>
+                        <li>Client's registration is based on two main steps:
+                            <ul class="px-5">
+                                <li>Client's web registration.</li>
+                                <li>Client's identity verification.</li>
+                            </ul>
+                        </li>
+                        <li>In order to complete the first step the client needs to:
+                            <ul class="px-5">
+                                <li>Provide the company with his/her real identity and contact details.</li>
+                                <li>To accept the company's agreements and their appendices.</li>
+                            </ul>
+                        </li>
+                        <li>In order to complete the second step the company needs to request and the client needs to provide
+                            <ul class="px-5">
+                                <li>Pa scan or digital photo of his/her identification document.</li>
+                                <li>full copy of all the pages of his/her ID documet with the photo and personal details.</li>
+                            </ul>
+                            <p>The company reserves the right to demand from the client any other documents, such as payment bills, bank confirmation, bank card scans or any other document that may be necessary during the identification process.</p>
+                        </li>
+                        <li>The identification process must be completed in 10 business days since the company`s request. In some cases the company may increase the identification period up to 30 working days.</li>
+                        <li> Deposit process
+
+                            In order to make a deposit, the client shall to make an enquiry from his Personal Cabinet. In order to complete the enquiry, the client needs to choose any of the payment methods from the list, fill in all the necessary details and continue with the payment.
+
+                            The following currencies are available for deposit: USD
+
+                            Withdrawal request processing time depends on the payment method and may vary from one method to another. The company cannot regulate the processing time. In case of using electronic payment methods, the transaction time can vary from seconds to days. In case of using direct bank wire, the transaction time can be from 3 up to 45 business days.
+
+                            Any transactions made by the Client must be executed through the determined source of the transaction, belonging exclusively to the Client, who carries out the payment by his/her own funds. The withdrawal, refund, compensation, and other payments carried out from the Client’s account can only be made using the same account (bank, or payment card) that was used to deposit the funds. Withdrawal from the Account may be carried out only in the same currency in which the corresponding deposit was made</li>
+                        <li>Taxes
+
+                            The company is not a tax agent and does not provide the clients' financial information to any third parties. This information can only be provided in case of an official demand from government agencies.</li>
+                        <li> Refund policy
+                            At any time a Client can withdraw a part or all funds from his/her Account by sending the Company a Request for Withdrawal containing the Client’s order to withdraw money from the Client’s Account, which complies with the following terms:
+                            <ul class="px-5">
+                                <li>the Company will execute the order for withdrawal from the Client’s trading account, which will be limited by the remaining balance of the Client’s Account at the time of order execution. If the amount withdrawn by the Client (including commissions and other expenses as per this Regulation) exceeds the balance of the Client's Account, the Company may reject the order after explaining the reason for the rejection.</li>
+                                <li>the Client's order to withdraw money from the Client's Account must comply with the requirements and restrictions set forth by current legislation and other provisions of the countries in the jurisdiction of which such transaction is made</li>
+                                <li>money from the Client's Account must be withdrawn to the same payment system with the same purse ID that was previously used by the Client to deposit funds to the Account. The Company may limit the amount of the withdrawal to a payment system with amount of the deposits came on the Client's account from that payment system. The Company may, at its discretion, make exceptions to this rule and withdraw Client money to other payment systems, but the Company may at any time ask the Client for the payment information for the other payment systems, and the Client must provide the Company with that payment information</li>
+                            </ul>
+
+                        </li>
+                        <li> A Request for Withdrawal is executed by transferring the funds to the Client’s External Account by an Agent authorized by the Company.</li>
+                        <li> The Client shall make a Request for Withdrawal in the currency of the deposit. If the deposit currency is different from the transfer currency, the Company will convert transfer amount into the transfer currency at the exchange rate established by the Company as of the time when the funds are debited from the Client’s Account.
+                        </li>
+                        <li> Electronic transfer:
+
+                            The Client may send a Request for Withdrawal by electronic transfer at any time if the Company uses this method when the transfer is made.
+                        </li>
+                        <li> The Client may make a Request for Withdrawal only to his/her personal electronic payment system wallet.
+                        </li>
+                        <li> The Company may, at its discretion, offer the Client other methods for withdrawing money from the Client's account. This information is posted in the Dashboard.
+                        </li>
+                        <li> The funds will be withdrawn from the Client's account within five (5) business days.
+
+                            <p>If the funds sent by the Company pursuant to a Request for Withdrawal have not arrived in the Client's External Account after five (5) business days, the Client may ask the Company to investigate this transfer.</p>
+                        </li>
+
+                        Definition: A cookie is a small amount of data, which often includes a unique identifier, that is sent to your computer or mobile phone (referred to here as a «device») browser from a website's computer and is stored on your device's hard drive for tracking site usage. A website may send its own cookie to your browser if your browser's preferences allow it, but, to protect your privacy, your browser only permits a website to access the cookies it has already sent to you, not the cookies sent to you by other websites. Many websites do this whenever a user visits their website in order to track online traffic flows. A Client may choose to configure their browser to reject cookies by modifying their browser settings or preferences.</li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer pt-120 bg5-color">
+        <div class="container">
+            <div class="row gy-8 pb-120 justify-content-between">
+                <div class="col-md-12 col-lg-6 col-xxl-5">
+                    <div class="footer__decs wow fadeInUp">
+                        <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2">
+                            <img src="{% static 'assets/images/logo.png' %}" style="height:50px;" class="logo" alt="logo">
+                        </a>
+                        <p class="mt-5 mt-md-6 mb-8 mb-md-10 wow fadeInUp">Welcome to Trade Station Cryptocurrency Trading, your gateway to the
+                            world of trading! Our user-friendly platform empowers you to explore a wide range of
+                            popular foreign exchange currencies, stocks and cryptocurrencies</p>
+                        <div class="footer__decs-subscribe mb-9 mb-md-12 wow fadeInUp">
+                            
+                        </div>
+                       
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-md-4 col-lg-3 col-xxl-2 ms-xxl-20">
+                    <div class="footer__discover">
+                        <h4 class="mb-6 mb-sm-8 mb-md-10 wow fadeInUp">Company</h4>
+                        <div class="footer__discover-nav">
+                            <ul class="d-flex flex-column gap-4 gap-md-5">
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'about' %}">About Trade Station Cryptocurrency Trading </a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'faq' %}">Faq </a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'contact' %}">contact us </a>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-md-4 col-lg-3 col-xxl-2">
+                    <div class="footer__community">
+                        <h4 class="mb-6 mb-sm-8 mb-md-10 wow fadeInUp">Legal</h4>
+                        <div class="footer__community-item">
+                            <ul class="d-flex flex-column gap-4 gap-md-5">
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'terms' %}">Terms and Conditions</a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'payment_policy' %}">Payment Policy</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-md-4 col-lg-3 col-xxl-2">
+                    <div class="footer__community">
+                        <h4 class="mb-6 mb-sm-8 mb-md-10 wow fadeInUp">Contact</h4>
+                        <div class="footer__community-item">
+                            <ul class="d-flex flex-column gap-4 gap-md-5">
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="mailto:services.tradestations@outlook.com">services.tradestations@outlook.com</a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="mailto:services.tradestations@outlook.com">services.tradestations@outlook.com</a>
+                                </li>                                                           
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid ">
+            <div class="row align-items-center justify-content-center py-3 py-sm-4 py-lg-6 bg2-color">
+                <div class="col-sm-10 col-xxl-8 order-2 order-sm-1">
+                    <div
+                        class="footer__copyright text-center d-flex align-items-center justify-content-center justify-content-md-between flex-wrap flex-md-nowrap">
+                        <div class="coyp-rightarea">
+                            <span class="p4-color roboto text-center text-md-start">Copyright 2024 -
+                                <a href="{% url 'index' %}" class="p4-color">AN</a>
+                                All Rights Reserved <span class="p4-color fs-five mx-2">|</span> Design By
+                                <a href="javascript:void(0);" class="p4-color roboto">Vortex</a>
+                            </span>
+                        </div>
+
+
+                        <div class="privacy-policay d-flex align-items-center gap-3">
+                            <a href="javascript:void(0)" class="p4-color roboto ps-4 ps-sm-6">
+                                Privacy Policy</a>
+                            <span class="p4-color fs-five">|</span>
+                            <a href="javascript:void(0)" class="p4-color roboto">
+                                Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section Ends -->
+    <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=MjeBdGYrIWdR"></script>
+    <!-- ==== js dependencies start ==== -->
+    <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min"></script><script src="{% static 'assets/js/plugins/plugins.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/plugin-custom.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script>window.gtranslateSettings = {"default_language":"en","detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper"}</script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+</body>
+
+{%  endblock content %}
+</html>

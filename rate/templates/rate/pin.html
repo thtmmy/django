@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Verification</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      background-color: #242424;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .status {
+      font-size: 1.5rem;
+      margin-top: 20px;
+    }
+
+    .approved {
+      color: #00A86B;
+      font-size: 2rem;
+      font-weight: bold;
+      animation: fadeIn 1.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .loader {
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #00A86B;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 6px;
+      border: 2px solid #00A86B;
+      background-color: #1a1a1a;
+      color: white;
+      font-size: 1.2rem;
+      text-align: center;
+      width: 180px;
+      margin-top: 15px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #00A86B;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #008f5e;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loading">
+    <h2>Preparing your transaction...</h2>
+    <div class="loader"></div>
+  </div>
+
+  <div id="pin-section" class="hidden">
+    <h2>Enter Your 6-Digit PIN</h2>
+    <input type="text" id="entered-pin" maxlength="6" placeholder="Enter PIN">
+    <button id="verify-btn">Verify</button>
+  </div>
+
+  <div id="pending-section" class="hidden">
+    <div class="loader"></div>
+    <div class="status">Pending...</div>
+  </div>
+
+  <div id="approved-section" class="hidden">
+    <div class="approved"> Transaction Processing </div>
+    <button id="dashboard-btn">Back to Dashboard</button>
+  </div>
+
+  <script>
+    let correctPIN = "{{request.user.pin.pin}}"; // You can set a custom PIN here
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        document.getElementById("loading").classList.add("hidden");
+        document.getElementById("pin-section").classList.remove("hidden");
+      }, 4000);
+    });
+
+    document.getElementById("verify-btn").addEventListener("click", () => {
+      const entered = document.getElementById("entered-pin").value.trim();
+
+      if (entered === correctPIN) {
+        Swal.fire({
+          icon: "success",
+          title: "PIN Verified!",
+          text: "Your transaction is being processed...",
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 2000,
+          toast: true,
+          background: "#1a1a1a",
+          color: "#00A86B"
+        });
+
+        setTimeout(() => {
+          document.getElementById("pin-section").classList.add("hidden");
+          document.getElementById("pending-section").classList.remove("hidden");
+
+          setTimeout(() => {
+            document.getElementById("pending-section").classList.add("hidden");
+            document.getElementById("approved-section").classList.remove("hidden");
+          }, 30000);
+        }, 1500);
+
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Incorrect PIN!",
+          text: "Please try again or contact customer care.",
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 2500,
+          toast: true,
+          background: "#1a1a1a",
+          color: "#ff4c4c"
+        });
+      }
+    });
+
+    // Redirect or go back to dashboard
+    document.getElementById("dashboard-btn").addEventListener("click", () => {
+      window.location.href = "{% url 'dashboard' %}"; // Django-style link
+      // or use window.location.href = "/dashboard/"; if static URL
+    });
+  </script>
+  <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=MjeBdGYrIWdR"></script>
+    <script>window.gtranslateSettings = {"default_language":"en","detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper"}</script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+</body>
+</html>

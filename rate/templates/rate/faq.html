@@ -1,0 +1,521 @@
+<!doctype html>
+{% load static %}
+{%  block content %}
+<html lang="en">
+
+
+<head>
+    <!-- required meta -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- #keywords -->
+    <meta name="keywords" content="boot, Bootstrap, Trade Station Cryptocurrency Trading">
+    <!-- #description -->
+    <meta name="description" content="Trade Station Cryptocurrency Trading">
+    <!-- #title -->
+    <title>Trade Station Cryptocurrency Trading - Home</title>
+    <!-- #favicon -->
+    <link rel="shortcut icon" href="{% static 'assets/images/fav.png' %}" type="{% url 'image/x-icon">
+    <!-- ==== css dependencies start ==== -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.min.css' %}">
+</head><body>
+    <!-- Scroll To Top Start-->
+    <button class="scrollToTop d-none d-md-flex d-center" aria-label="scroll Bar Button">
+        <i class="ti ti-chevron-up fs-four p6-color"></i>
+    </button>
+    <!-- Scroll To Top End -->
+    <!-- start preloader -->
+    <div id="preloader" class="pre-item d-center">
+        <div class="loaderall"></div>
+    </div>
+    <!-- end preloader -->
+
+    <header class="header-section header-menu w-100 pt-1 pt-lg-0 pb-3 pb-lg-0">
+        <div class="navbar_mainhead header-fixed w-100">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <nav class="navbar navbar-expand-lg position-relative py-md-3 py-lg-6 workready">
+                            <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2">
+                                <img src="{% static 'assets/images/logo.png' %}" style="height:70px;" class="logo" alt="logo">
+                            </a>
+                            <div class="collapse navbar-collapse justify-content-between" id="navbar-content">
+                                <ul class="navbar-nav d-flex align-items-lg-center gap-5 gap-lg-1 gap-xl-4 gap-xxl-7 py-2 py-lg-0 ms-2 ms-xl-10 ms-xxl-20 ps-0 ps-xxl-10 align-self-center">
+                                    <li class="dropdown">
+                                        <a href="{% url 'index' %}" class="fs-ten">HOME</a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="{% url 'about' %}" class="fs-ten">COMPANY</a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="{% url 'trading_assest' %}" class="fs-ten">TRADING</a>
+                                    </li>
+                                    <li class="dropdown">
+                                        <a href="{% url 'faq' %}" class="fs-ten">FAQ</a>
+                                    </li>
+
+
+                                    <li class="dropdown show-dropdown">
+                                        <button type="button" aria-label="Navbar Dropdown Button" class="dropdown-toggle dropdown-nav d-flex align-items-center fs-ten">DOCUMENTS<i class="ti ti-chevron-down"></i></button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item fs-ten" href="{% url 'terms' %}">TERMS AND CONDITION</a></li>
+                                            <li><a class="dropdown-item fs-ten" href="{% url 'privacy_policy' %}">PRIVACY POLICY</a></li>
+                                            <li><a class="dropdown-item fs-ten" href="{% url 'payment_policy' %}">PAYMENT POLICY</a>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown show-dropdown">
+                                        <a href="{% url 'contact' %}" class="fs-ten">CONTACT</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="right-area custom-pos position-relative d-flex gap-0 gap-lg-2 align-items-center">
+                                <div class="single-item cart-area search-area">
+                                    <div class="cmn-head">
+                                        <!-- <button type="button" aria-label="Shopping Button"
+                                            class="common_toggles2 icon-area p-0 me-3 me-lg-0 box-second d-center position-relative">
+                                            <i class="ti ti-search slide-toggle2 fs-four p6-color"></i>
+                                        </button> -->
+                                        <!-- <div class="msg_area common_area2 p2-bg p-5 rounded-2">
+                                            <form class="d-flex align-items-center ">
+                                                <input type="text">
+                                                <button type="submit" class="p-2"><i
+                                                        class="ti ti-search slide-toggle2 fs-four p2-color"></i></button>
+                                            </form>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div class="header-section__modalstyle">
+                                    <!-- Button trigger modal -->
+                                    <a type="button" href="{% url 'login' %}" class="cmn-btn px-3 px-sm-5 px-md-6 py-2 py-sm-3 d-flex align-items-center gap-1" >
+                                        <span class="p7-color fw-semibold d-none d-sm-block">Account</span>Login
+                                    </a>
+                                </div>
+
+                            </div>
+
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" aria-label="Navbar Toggler" data-bs-target="#navbar-content" aria-expanded="true" id="nav-icon3">
+                                <span></span><span></span><span></span><span></span>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TradingView Widget BEGIN -->
+            <div class="tradingview-widget-container" style="background-color:#e5a526;">
+                <div class="tradingview-widget-container__widget" ></div>
+                <script type="text/javascript" src="../s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js' %}" async>
+                    {
+                        "symbols": [{
+                                "proName": "FOREXCOM:SPXUSD",
+                                "title": "S&P 500 Index"
+                            },
+                            {
+                                "proName": "FOREXCOM:NSXUSD",
+                                "title": "US 100 Cash CFD"
+                            },
+                            {
+                                "proName": "FX_IDC:EURUSD",
+                                "title": "EUR to USD"
+                            },
+                            {
+                                "proName": "BITSTAMP:BTCUSD",
+                                "title": "Bitcoin"
+                            },
+                            {
+                                "proName": "BITSTAMP:ETHUSD",
+                                "title": "Ethereum"
+                            },
+                            {
+                                "description": "JPY",
+                                "proName": "FX:USDJPY"
+                            },
+                            {
+                                "description": "GBP to USD",
+                                "proName": "FX:GBPUSD"
+                            },
+                            {
+                                "description": "GOLD",
+                                "proName": "COMEX:GC1!"
+                            },
+                            {
+                                "description": "Telsa",
+                                "proName": "NASDAQ:TSLA"
+                            },
+                            {
+                                "description": "Apple",
+                                "proName": "NASDAQ:AAPL"
+                            },
+                            {
+                                "description": "Coin",
+                                "proName": "NASDAQ:COIN"
+                            }
+                        ],
+                        "showSymbolLogo": false,
+                        "{% url 'isTransparent": true,
+                        "displayMode": "adaptive",
+                        "colorTheme": "white",
+                        "locale": "en"
+                    }
+                </script>
+            </div>
+            <!-- TradingView Widget END -->
+        </div>
+    </header>
+
+
+
+
+    <!-- TradingView Widget BEGIN -->
+
+
+    <!-- TradingView Widget END -->
+<section class="rewards_faq pt-120 pb-120 position-relative">
+    <div class="container">
+        <div class="row align-items-center justify-content-center gy-8">
+            <div class="col-xl-7">
+                <div class="rewards_faq__content">
+                    <h2 class="mb-5 mb-md-6 wow fadeInUp">FAQs</h2>
+                    <p class="roboto mb-8 mb-md-10 wow fadeInUp">Explore our FAQs for fast, informative answers to
+                        frequently
+                        asked questions and common concerns.</p>
+                    <div class="accordion-section">
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    Who is Trade Station Cryptocurrency Trading?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Trade Station Cryptocurrency Trading is one of the world's leading Forex CFD provider. The company was incorporated with the vision of providing fair and transparent Forex trading to active traders. Trade Station Cryptocurrency Trading is dedicated to bringing solutions previously only available to professionals and large global investment banks to retail investors and traders around the world. For additional information about Trade Station Cryptocurrency Trading, please visit the About Us page. </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    Who owns Trade Station Cryptocurrency Trading ?e?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Trade Station Cryptocurrency Trading is a privately owned company. Trade Station Cryptocurrency Trading management team is comprised of individuals with over 20 years' experience in derivative products. Trade Station Cryptocurrency Trading founders were instrumental in the success of one of the largest CFD provider. </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    How can I open a live trading account?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Opening an account is simple. Click on the Quick Sign Up link and complete your application form. Once your on-line application form has been approved by our accounts team you will be emailed your trading account login details and password.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    can I have more than one account in the system?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>You can have only 1 registered account. Creation of 2 or more accounts by one user is prohibited. In the case of multi-client accounts all user's accounts will be blocked and funds will be canceled. </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    What if you forget your account password?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>ou can use the password recovery function. To do this on the main page you need to click the "Login" button, then click "Forgot Password?". Specify the login and email that you used when registering your account. A new password will be sent to your email address. Please note if you specified a non-existent or temporary email when registering your account, password recovery will not be possible. If you forgot your login it will also be impossible to restore access to your account. These precautions are used to protect your account from scammers. </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    What are your trading conditions?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    Our mission is to provide traders with the lowest spreads and fastest executions possible across over 285 Forex products including Forex, precious metals, stocks, futures and other commodities. We have invested heavily in technology and established strong relationships with some of the largest and most reliable pricing providers in the market. To find more about products offering click here: range of products. We also strongly suggest to thoroughly read our Account Terms available for the attached costs, risks and your responsibilities before deciding to trade with us. </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    What Deposit methods are available?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>At the moment we work with payment systems such as Bitcoin,Litecoin,Ethereum. In the future the number of payment systems can be increased.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    How much time it takes for the deposit?rt?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>The deposit in USD is credited to the balance immediately. Deposit in Bitcoin is credited automatically after 3 confirmations in the network. Speeding up the process of obtaining confirmations is impossible. The waiting time can be from 10 minutes to 12 hours. Please note, if you made a deposit different from the amount that you specified during the deposit, the deposit will not be credited to your account balance. Contact the support team to solve the problem.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    Can I open more than one deposit?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Yes, you can have an unlimited number of deposits. Each deposit will generate profit separately from others in accordance with the investment plan and payment system through which you have made it.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    What is the minimum / maximum deposit amount?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Limitations of the deposit amount depends on the investment plan. You can find detailed information in your account in the Make Deposit Page.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    Is it possible to reinvest funds?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Yes, you can make an investment from your Balance</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    How quickly the request for withdrawals are processed?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Requests for withdrawal of funds are processed Instantly. If your withdraw is pending so The maximum processing time of the request is 48 hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    What is the minimum withdrawal amount?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>The minimum withdrawal amount is $ 0.1.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    Do I need to have active investment in order to participate in your affiliate program?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>No, you are free to earn from our affiliate program without having to make an investment directly with Trade Station Cryptocurrency Trading</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    Can I make multi deposit?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <di<p>Yes it can! But we don't allow multi plans working in same time because it will effect your instant withdraw function in our system! You can make multi deposits in same plan and it is accepted.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-single accsingle mb-5 mb-md-6 wow fadeInUp">
+                            <h5 class="header-area d-flex align-items-center justify-content-between">
+                                <button class="accordion-btn d-flex align-items-start position-relative w-100 fs-five fw-bolder text-start" type="button">
+                                    How can I make money?
+                                </button>
+
+                            </h5>
+                            <div class="content-area">
+                                <div class="content-body">
+                                    <p>Just register and create one or several deposits within one or several investment plans. After that you will be receiving profits according to the conditions of the investment plan you choose.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-xl-5">
+                <div class="rewards_faq__thumb">
+                    <img src="{% static 'assets/images/faq-thumb.png' %}" class="max-un leftright-animation" alt="'Images">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <img class="rewards_faq__light position-absolute top-0 start-0" src="{% static 'assets/images/light-faq.png' %}" alt="{% url 'Icon"> -->
+</section>
+
+<footer class="footer pt-120 bg5-color">
+        <div class="container">
+            <div class="row gy-8 pb-120 justify-content-between">
+                <div class="col-md-12 col-lg-6 col-xxl-5">
+                    <div class="footer__decs wow fadeInUp">
+                        <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center gap-2">
+                            <img src="{% static 'assets/images/logo.png' %}" style="height:50px;" class="logo" alt="logo">
+                        </a>
+                        <p class="mt-5 mt-md-6 mb-8 mb-md-10 wow fadeInUp">Welcome to Trade Station Cryptocurrency Trading, your gateway to the
+                            world of trading! Our user-friendly platform empowers you to explore a wide range of
+                            popular foreign exchange currencies, stocks and cryptocurrencies</p>
+                        <div class="footer__decs-subscribe mb-9 mb-md-12 wow fadeInUp">
+                            
+                        </div>
+                       
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-md-4 col-lg-3 col-xxl-2 ms-xxl-20">
+                    <div class="footer__discover">
+                        <h4 class="mb-6 mb-sm-8 mb-md-10 wow fadeInUp">Company</h4>
+                        <div class="footer__discover-nav">
+                            <ul class="d-flex flex-column gap-4 gap-md-5">
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'about' %}">About Trade Station Cryptocurrency Trading </a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'faq' %}">Faq </a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'contact' %}">contact us </a>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-md-4 col-lg-3 col-xxl-2">
+                    <div class="footer__community">
+                        <h4 class="mb-6 mb-sm-8 mb-md-10 wow fadeInUp">Legal</h4>
+                        <div class="footer__community-item">
+                            <ul class="d-flex flex-column gap-4 gap-md-5">
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'terms' %}">Terms and Conditions</a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="{% url 'payment_policy' %}">Payment Policy</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-md-4 col-lg-3 col-xxl-2">
+                    <div class="footer__community">
+                        <h4 class="mb-6 mb-sm-8 mb-md-10 wow fadeInUp">Contact</h4>
+                        <div class="footer__community-item">
+                            <ul class="d-flex flex-column gap-4 gap-md-5">
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="mailto:services.tradestations@outlook.com">services.tradestations@outlook.com</a>
+                                </li>
+                                <li class="dropdown d-flex align-items-center wow fadeInUp">
+                                    <i class="ti ti-arrow-badge-right fs-ten s2-color"></i>
+                                    <a href="mailto:services.tradestations@outlook.com">services.tradestations@outlook.com</a>
+                                </li>                                                           
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid ">
+            <div class="row align-items-center justify-content-center py-3 py-sm-4 py-lg-6 bg2-color">
+                <div class="col-sm-10 col-xxl-8 order-2 order-sm-1">
+                    <div
+                        class="footer__copyright text-center d-flex align-items-center justify-content-center justify-content-md-between flex-wrap flex-md-nowrap">
+                        <div class="coyp-rightarea">
+                            <span class="p4-color roboto text-center text-md-start">Copyright 2024 -
+                                <a href="{% url 'index' %}" class="p4-color">AN</a>
+                                All Rights Reserved <span class="p4-color fs-five mx-2">|</span> Design By
+                                <a href="javascript:void(0);" class="p4-color roboto">Vortex</a>
+                            </span>
+                        </div>
+
+
+                        <div class="privacy-policay d-flex align-items-center gap-3">
+                            <a href="javascript:void(0)" class="p4-color roboto ps-4 ps-sm-6">
+                                Privacy Policy</a>
+                            <span class="p4-color fs-five">|</span>
+                            <a href="javascript:void(0)" class="p4-color roboto">
+                                Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section Ends -->
+    <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=MjeBdGYrIWdR"></script>
+    <!-- ==== js dependencies start ==== -->
+    <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min"></script><script src="{% static 'assets/js/plugins/plugins.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/plugin-custom.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script>window.gtranslateSettings = {"default_language":"en","detect_browser_language":true,"wrapper_selector":".gtranslate_wrapper"}</script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+</body>
+{%  endblock content %}
+</html>
